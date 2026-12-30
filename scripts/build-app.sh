@@ -5,6 +5,7 @@
 #   scripts/build-app.sh --install   also copy to /Applications and link `fan` into ~/.local/bin
 #
 # Signing identity: $SIGN_IDENTITY, or the first "Apple Development" identity of TEAM_ID.
+# $TIMESTAMP_FLAG: "--timestamp" for notarized releases (release-dmg.sh sets it).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -45,7 +46,7 @@ plutil -lint -s "$APP/Contents/Info.plist" "$APP/Contents/Library/LaunchDaemons/
   "$APP/Contents/Library/LaunchAgents/$AGENT_ID.plist"
 
 echo "==> codesign with $SIGN_IDENTITY"
-sign() { codesign --force --options runtime --timestamp=none --sign "$SIGN_IDENTITY" "$@"; }
+sign() { codesign --force --options runtime "${TIMESTAMP_FLAG:---timestamp=none}" --sign "$SIGN_IDENTITY" "$@"; }
 sign --identifier "$HELPER_ID" "$APP/Contents/MacOS/fanhelperd"
 sign --identifier "$CLI_ID" "$APP/Contents/MacOS/fan"
 sign --identifier "$AGENT_ID" "$APP/Contents/MacOS/fanagent"

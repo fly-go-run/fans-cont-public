@@ -4,7 +4,19 @@ A quiet, low-presence fan controller for Apple Silicon Macs. Design: [docs/DESIG
 
 Status: **M3** — signed root helper, automatic control agent, `fan` CLI, menu bar app. Learning / MCP (M4) comes next.
 
-## Build & install
+## Install
+
+Download the latest `FansCont-<version>-arm64.dmg` from [Releases](https://github.com/fly-go-run/fans-cont-public/releases/latest), open it, drag FansCont to Applications and start it. Then allow its background item in System Settings → General → Login Items & Extensions. Needs an Apple Silicon Mac with macOS 13 or later; the app is signed and notarized by Apple.
+
+For the `fan` command, link it into your PATH:
+
+```sh
+mkdir -p ~/.local/bin && ln -sf /Applications/FansCont.app/Contents/MacOS/fan ~/.local/bin/fan
+```
+
+To remove everything, run `fan uninstall` before deleting the app.
+
+## Build from source
 
 ```sh
 scripts/build-app.sh --install   # build, sign, copy to /Applications, link ~/.local/bin/fan
